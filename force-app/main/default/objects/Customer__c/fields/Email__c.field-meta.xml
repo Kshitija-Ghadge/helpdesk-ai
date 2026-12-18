@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Email__c</fullName>
+    <label>Email</label>
+    <description>Primary email address of the customer. Used as the unique key to look up a customer and their tickets, including from the AI agent.</description>
+    <inlineHelpText>Enter the customer's primary email address. It must be unique across all customers.</inlineHelpText>
+    <externalId>true</externalId>
+    <required>true</required>
+    <type>Email</type>
+    <unique>true</unique>
+</CustomField>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Ticket</label>
+    <pluralLabel>Tickets</pluralLabel>
+    <description>The Ticket object tracks helpdesk support requests from submission to resolution. It captures Subject, Status, Priority, Customer, and Resolution; Due Date is set from Priority, and Is Overdue flags late open tickets. Subject, Priority, and Customer are required. Commonly used for support queues and SLA tracking.</description>
+    <nameField>
+        <label>Ticket Number</label>
+        <type>AutoNumber</type>
+        <displayFormat>TKT-{00000}</displayFormat>
+        <startingNumber>1</startingNumber>
+    </nameField>
+    <sharingModel>Private</sharingModel>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <visibility>Public</visibility>
+    <enableActivities>true</enableActivities>
+    <enableHistory>true</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+</CustomObject>

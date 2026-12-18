@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Due_Date__c</fullName>
+    <label>Due Date</label>
+    <description>Date and time by which the ticket should be resolved. Calculated from Priority when the ticket is created or its Priority changes, unless a value is set manually. The escalation batch reads this field.</description>
+    <inlineHelpText>Set automatically from Priority. Tickets still open after this time are escalated.</inlineHelpText>
+    <type>DateTime</type>
+</CustomField>

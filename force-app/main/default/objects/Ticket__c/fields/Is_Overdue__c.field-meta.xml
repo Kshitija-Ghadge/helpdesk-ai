@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Overdue__c</fullName>
+    <label>Overdue</label>
+    <description>Display-only flag that is true when an open ticket is past its Due Date. The escalation batch queries Due Date and Status directly instead of this formula.</description>
+    <inlineHelpText>Checked when the ticket is not Resolved or Closed and its Due Date has passed.</inlineHelpText>
+    <formula><![CDATA[AND(
+    NOT(ISBLANK(Due_Date__c)),
+    Due_Date__c < NOW(),
+    NOT(ISPICKVAL(Status__c, 'Resolved')),
+    NOT(ISPICKVAL(Status__c, 'Closed'))
+)]]></formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <type>Checkbox</type>
+</CustomField>

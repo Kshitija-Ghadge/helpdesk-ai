@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ticket__c</fullName>
+    <label>Ticket</label>
+    <description>The ticket this comment belongs to. Comments are deleted with their ticket and inherit its sharing.</description>
+    <inlineHelpText>The ticket this comment is part of.</inlineHelpText>
+    <referenceTo>Ticket__c</referenceTo>
+    <relationshipLabel>Comments</relationshipLabel>
+    <relationshipName>Comments</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

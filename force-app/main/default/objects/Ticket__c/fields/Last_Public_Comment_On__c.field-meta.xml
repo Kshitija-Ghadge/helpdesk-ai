@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_Public_Comment_On__c</fullName>
+    <label>Last Public Comment On</label>
+    <description>Date and time of the most recent customer-visible comment (neither internal nor system). Lets the status agent and ticket list show recent activity without querying comments.</description>
+    <inlineHelpText>Updated automatically when a public comment is added.</inlineHelpText>
+    <type>DateTime</type>
+</CustomField>

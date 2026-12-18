@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resolution__c</fullName>
+    <label>Resolution</label>
+    <description>Explanation of how the ticket was resolved. Required before a ticket can be set to Resolved or Closed.</description>
+    <inlineHelpText>Describe the fix or answer given to the customer. Required when Status is Resolved or Closed.</inlineHelpText>
+    <length>32000</length>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

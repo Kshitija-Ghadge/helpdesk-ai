@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#0B5CAB</headerColor>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <description>Helpdesk app for support agents and managers to work tickets, track due dates and escalations, and look up customers.</description>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <label>Helpdesk</label>
+    <navType>Standard</navType>
+    <tabs>standard-home</tabs>
+    <tabs>Ticket__c</tabs>
+    <tabs>Customer__c</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

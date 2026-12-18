@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Comment_Body</fullName>
+    <active>true</active>
+    <description>A comment without text adds nothing to the conversation, so Body is required.</description>
+    <errorConditionFormula>ISBLANK(Body__c)</errorConditionFormula>
+    <errorDisplayField>Body__c</errorDisplayField>
+    <errorMessage>Enter the comment text.</errorMessage>
+</ValidationRule>

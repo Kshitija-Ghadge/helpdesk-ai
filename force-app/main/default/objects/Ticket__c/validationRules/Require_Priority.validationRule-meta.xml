@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Priority</fullName>
+    <active>true</active>
+    <description>Every ticket needs a Priority because the Due Date and escalation are calculated from it.</description>
+    <errorConditionFormula>ISPICKVAL(Priority__c, &quot;&quot;)</errorConditionFormula>
+    <errorDisplayField>Priority__c</errorDisplayField>
+    <errorMessage>Select a Priority. The ticket's due date is calculated from it.</errorMessage>
+</ValidationRule>

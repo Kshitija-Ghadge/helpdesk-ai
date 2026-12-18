@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Internal__c</fullName>
+    <label>Internal</label>
+    <description>Marks a comment as an internal agent note. Internal comments must never be shown to customers, including in AI agent replies.</description>
+    <inlineHelpText>Check for notes that only support staff should see. Customers cannot see internal comments.</inlineHelpText>
+    <defaultValue>false</defaultValue>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Ticket Comment</label>
+    <pluralLabel>Ticket Comments</pluralLabel>
+    <description>The Ticket Comment object records the conversation on a helpdesk ticket as a child of Ticket. Each comment has a Body; Internal comments are hidden from customers and System comments mark automated notes such as escalations. Body is required. Commonly used for agent notes and customer replies.</description>
+    <nameField>
+        <label>Comment Number</label>
+        <type>AutoNumber</type>
+        <displayFormat>CMT-{00000}</displayFormat>
+        <startingNumber>1</startingNumber>
+    </nameField>
+    <sharingModel>ControlledByParent</sharingModel>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <visibility>Public</visibility>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+</CustomObject>

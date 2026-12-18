@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resolved_On__c</fullName>
+    <label>Resolved On</label>
+    <description>Date and time the ticket reached Resolved or Closed. Stamped by the ticket trigger and cleared if the ticket is reopened, which supports resolution-time reporting.</description>
+    <inlineHelpText>Set automatically when the ticket is resolved or closed.</inlineHelpText>
+    <type>DateTime</type>
+</CustomField>

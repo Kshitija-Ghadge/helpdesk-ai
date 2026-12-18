@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer__c</fullName>
+    <label>Customer</label>
+    <description>The customer who raised this ticket. Required through a validation rule; a customer with tickets cannot be deleted, so ticket history is never orphaned.</description>
+    <inlineHelpText>Select the customer this ticket is for.</inlineHelpText>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <referenceTo>Customer__c</referenceTo>
+    <relationshipLabel>Tickets</relationshipLabel>
+    <relationshipName>Tickets</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

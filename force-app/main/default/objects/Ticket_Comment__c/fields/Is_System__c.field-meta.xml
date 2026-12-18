@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_System__c</fullName>
+    <label>System Generated</label>
+    <description>Marks a comment created by automation, such as the escalation batch, rather than by a person. System comments do not update the ticket's last public comment time.</description>
+    <inlineHelpText>Set automatically on comments created by the system. Leave unchecked for comments you write.</inlineHelpText>
+    <defaultValue>false</defaultValue>
+    <type>Checkbox</type>
+</CustomField>
