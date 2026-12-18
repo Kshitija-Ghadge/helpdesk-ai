@@ -10,7 +10,7 @@ public with sharing class TicketTestDataFactory {
      * because API 67.0 DML and SOQL enforce field-level security, which the permission sets grant.
      *
      * @param alias Unique alias for the user (maximum 8 characters)
-     * @param permissionSetName API name of the permission set to assign
+     * @param permissionSetName API name of the permission set to assign, or blank for none
      * @return The inserted user
      */
     public static User createUserWithPermissionSet(String alias, String permissionSetName) {
@@ -28,16 +28,18 @@ public with sharing class TicketTestDataFactory {
         );
         insert testUser;
 
-        PermissionSet permissionSet = [
-            SELECT Id
-            FROM PermissionSet
-            WHERE Name = :permissionSetName
-            LIMIT 1
-        ];
-        insert new PermissionSetAssignment(
-            AssigneeId = testUser.Id,
-            PermissionSetId = permissionSet.Id
-        );
+        if (!String.isBlank(permissionSetName)) {
+            PermissionSet permissionSet = [
+                SELECT Id
+                FROM PermissionSet
+                WHERE Name = :permissionSetName
+                LIMIT 1
+            ];
+            insert new PermissionSetAssignment(
+                AssigneeId = testUser.Id,
+                PermissionSetId = permissionSet.Id
+            );
+        }
         return testUser;
     }
 
