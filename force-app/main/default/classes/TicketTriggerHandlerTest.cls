@@ -221,6 +221,130 @@ private class TicketTriggerHandlerTest {
         }
     }
 
+    @IsTest
+    static void shouldSetDueDateForEachPriority_FromTicketSlaMetadata() {
+        System.runAs(getManagerUser()) {
+            // Given: the real Ticket_SLA__mdt records, with no test override
+            Map<String, Decimal> hoursByPriority = new Map<String, Decimal>();
+            for (Ticket_SLA__mdt sla : Ticket_SLA__mdt.getAll().values()) {
+                hoursByPriority.put(sla.Priority__c, sla.Due_Hours__c);
+            }
+            Assert.isTrue(
+                hoursByPriority.keySet().containsAll(TEST_SLA_HOURS.keySet()),
+                'Ticket_SLA__mdt should define Critical, High, Medium and Low'
+            );
+            Id customerId = createCustomerId();
+            List<Ticket__c> tickets = new List<Ticket__c>();
+            for (String priority : TEST_SLA_HOURS.keySet()) {
+                tickets.addAll(TicketTestDataFactory.createTickets(1, customerId, priority, false));
+            }
+
+            // When
+            Datetime beforeInsert = nowTruncatedToSecond();
+            Test.startTest();
+            insert tickets;
+            Test.stopTest();
+            Datetime afterInsert = Datetime.now();
+
+            // Then
+            List<Ticket__c> saved = [SELECT Priority__c, Due_Date__c FROM Ticket__c];
+            Assert.areEqual(4, saved.size(), 'One ticket per priority should be saved');
+            for (Ticket__c ticket : saved) {
+                Integer hours = hoursByPriority.get(ticket.Priority__c).intValue();
+                Assert.isTrue(
+                    ticket.Due_Date__c >= beforeInsert.addHours(hours) &&
+                    ticket.Due_Date__c <= afterInsert.addHours(hours),
+                    ticket.Priority__c + ' ticket should be due ' + hours + ' hours (from Ticket_SLA__mdt) after creation'
+                );
+            }
+        }
+    }
+
+    @IsTest
+    static void shouldSetDueDateOnAll200Tickets_WhenBulkInsertedAcrossPriorities() {
+        System.runAs(getManagerUser()) {
+            // Given: 200 tickets spread evenly over the four priorities, using the real SLA records
+            Map<String, Decimal> hoursByPriority = new Map<String, Decimal>();
+            for (Ticket_SLA__mdt sla : Ticket_SLA__mdt.getAll().values()) {
+                hoursByPriority.put(sla.Priority__c, sla.Due_Hours__c);
+            }
+            List<String> priorities = new List<String>(TEST_SLA_HOURS.keySet());
+            Id customerId = createCustomerId();
+            List<Ticket__c> tickets = new List<Ticket__c>();
+            for (Integer index = 0; index < 200; index++) {
+                String priority = priorities[Math.mod(index, priorities.size())];
+                tickets.addAll(TicketTestDataFactory.createTickets(1, customerId, priority, false));
+            }
+
+            // When
+            Datetime beforeInsert = nowTruncatedToSecond();
+            Test.startTest();
+            insert tickets;
+            Test.stopTest();
+            Datetime afterInsert = Datetime.now();
+
+            // Then
+            List<Ticket__c> saved = [SELECT Priority__c, Due_Date__c FROM Ticket__c];
+            Assert.areEqual(200, saved.size(), 'All 200 tickets should be saved');
+            for (Ticket__c ticket : saved) {
+                Integer hours = hoursByPriority.get(ticket.Priority__c).intValue();
+                Assert.isTrue(
+                    ticket.Due_Date__c >= beforeInsert.addHours(hours) &&
+                    ticket.Due_Date__c <= afterInsert.addHours(hours),
+                    ticket.Priority__c + ' ticket in the bulk insert has the wrong due date'
+                );
+            }
+        }
+    }
+
+    @IsTest
+    static void shouldLeaveDueDateBlankOnlyForPriority_WhenThatPriorityHasNoSla() {
+        System.runAs(getManagerUser()) {
+            // Given: an SLA map that defines Low but not High
+            TicketTriggerHandler.slaHoursByPriority = new Map<String, Decimal>{ 'Low' => 72 };
+            Id customerId = createCustomerId();
+            Ticket__c highTicket = TicketTestDataFactory.createTickets(1, customerId, 'High', false)[0];
+            Ticket__c lowTicket = TicketTestDataFactory.createTickets(1, customerId, 'Low', false)[0];
+
+            // When
+            Test.startTest();
+            insert new List<Ticket__c>{ highTicket, lowTicket };
+            Test.stopTest();
+
+            // Then
+            Assert.isNull(
+                [SELECT Due_Date__c FROM Ticket__c WHERE Id = :highTicket.Id].Due_Date__c,
+                'High has no SLA record so it should have no due date'
+            );
+            Assert.isNotNull(
+                [SELECT Due_Date__c FROM Ticket__c WHERE Id = :lowTicket.Id].Due_Date__c,
+                'Low has an SLA record so it should have a due date'
+            );
+        }
+    }
+
+    @IsTest
+    static void shouldRejectTicket_WhenPriorityIsBlank() {
+        System.runAs(getManagerUser()) {
+            // Given
+            useTestSlaHours();
+            Ticket__c ticket = TicketTestDataFactory.createTickets(1, createCustomerId(), null, false)[0];
+
+            // When
+            Test.startTest();
+            Database.SaveResult result = Database.insert(ticket, false);
+            Test.stopTest();
+
+            // Then
+            Assert.isFalse(result.isSuccess(), 'A ticket without a priority should be rejected');
+            Assert.isTrue(
+                result.getErrors()[0].getMessage().contains('Select a Priority'),
+                'The Require_Priority validation message should be returned'
+            );
+            Assert.isNull(ticket.Due_Date__c, 'No due date can be calculated without a priority');
+        }
+    }
+
     // ---- Before update: closed ticket lock ----
 
     @IsTest
