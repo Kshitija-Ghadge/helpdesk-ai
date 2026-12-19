@@ -1,0 +1,4 @@
+ »   Warning: @salesforce/cli update available from [92m2.147.7[39m to [92m2.162.7[39m.
+Querying Data... done
+
+[1mTotal number of records retrieved: 0.[22m

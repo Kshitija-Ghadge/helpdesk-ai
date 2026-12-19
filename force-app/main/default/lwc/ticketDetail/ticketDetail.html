@@ -1,0 +1,89 @@
+<template>
+    <lightning-card title="Ticket Details" icon-name="standard:case">
+        <div class="slds-var-p-horizontal_medium">
+            <template lwc:if={recordId}>
+                <lightning-record-view-form record-id={recordId} object-api-name="Ticket__c">
+                    <div class="slds-grid slds-wrap slds-gutters_small">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-output-field field-name="Name"></lightning-output-field>
+                            <lightning-output-field field-name="Customer__c"></lightning-output-field>
+                            <lightning-output-field field-name="Priority__c"></lightning-output-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-output-field field-name="Status__c"></lightning-output-field>
+                            <lightning-output-field field-name="Due_Date__c"></lightning-output-field>
+                            <lightning-output-field field-name="Escalated__c"></lightning-output-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1">
+                            <lightning-output-field field-name="Subject__c"></lightning-output-field>
+                            <lightning-output-field field-name="Description__c"></lightning-output-field>
+                        </div>
+                    </div>
+                </lightning-record-view-form>
+
+                <h2 class="slds-text-heading_small slds-var-m-top_medium slds-var-m-bottom_x-small">
+                    Comments
+                </h2>
+                <template lwc:if={commentsError}>
+                    <p class="slds-text-color_error" role="alert">{commentsError}</p>
+                </template>
+                <template lwc:elseif={hasComments}>
+                    <ul class="slds-has-dividers_bottom-space">
+                        <template for:each={comments} for:item="comment">
+                            <li key={comment.id} class="slds-item">
+                                <div class="slds-grid slds-grid_align-spread slds-var-m-bottom_xx-small">
+                                    <span class="slds-text-color_weak">
+                                        {comment.author}
+                                        <lightning-formatted-date-time
+                                            value={comment.createdDate}
+                                            year="numeric"
+                                            month="short"
+                                            day="2-digit"
+                                            hour="2-digit"
+                                            minute="2-digit"
+                                        ></lightning-formatted-date-time>
+                                    </span>
+                                    <span class={comment.badgeClass}>{comment.visibilityLabel}</span>
+                                </div>
+                                <lightning-formatted-text value={comment.body}></lightning-formatted-text>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+                <template lwc:else>
+                    <p class="slds-text-color_weak">No comments yet.</p>
+                </template>
+
+                <div class="slds-is-relative slds-var-m-top_medium">
+                    <template lwc:if={isSaving}>
+                        <lightning-spinner
+                            alternative-text="Saving comment"
+                            size="small"
+                        ></lightning-spinner>
+                    </template>
+                    <lightning-textarea
+                        name="newComment"
+                        label="Add a comment"
+                        value={newComment}
+                        maxlength="32000"
+                        required
+                        onchange={handleCommentChange}
+                    ></lightning-textarea>
+                    <div class="slds-var-m-vertical_small">
+                        <lightning-button
+                            variant="brand"
+                            label="Add Comment"
+                            disabled={isSaving}
+                            onclick={handleAddComment}
+                        ></lightning-button>
+                    </div>
+                </div>
+            </template>
+            <template lwc:else>
+                <p class="slds-text-color_weak slds-var-p-vertical_medium">
+                    Select a ticket to see its details.
+                </p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

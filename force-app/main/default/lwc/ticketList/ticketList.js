@@ -1,4 +1,5 @@
-import { LightningElement, wire } from 'lwc';
+import { LightningElement, api, wire } from 'lwc';
+import { refreshApex } from '@salesforce/apex';
 import { getObjectInfo, getPicklistValues } from 'lightning/uiObjectInfoApi';
 import getTickets from '@salesforce/apex/TicketController.getTickets';
 import TICKET_OBJECT from '@salesforce/schema/Ticket__c';
@@ -58,6 +59,15 @@ export default class TicketList extends LightningElement {
     statusPicklistOptions = [];
     priorityPicklistOptions = [];
     recordTypeId;
+    wiredTicketsResult;
+
+    /** Reloads the tickets for the current filters, e.g. after a ticket is created elsewhere. */
+    @api
+    async refresh() {
+        if (this.wiredTicketsResult) {
+            await refreshApex(this.wiredTicketsResult);
+        }
+    }
 
     @wire(getObjectInfo, { objectApiName: TICKET_OBJECT })
     wiredObjectInfo({ data, error }) {
@@ -88,7 +98,10 @@ export default class TicketList extends LightningElement {
     }
 
     @wire(getTickets, { status: '$status', priority: '$priority' })
-    wiredTickets({ data, error }) {
+    wiredTickets(result) {
+        // Keep the whole result: refreshApex needs it.
+        this.wiredTicketsResult = result;
+        const { data, error } = result;
         if (data) {
             this.tickets = data;
             this.ticketsError = undefined;
