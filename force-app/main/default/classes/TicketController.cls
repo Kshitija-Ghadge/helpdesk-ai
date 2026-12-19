@@ -21,15 +21,14 @@ public with sharing class TicketController {
      */
     @AuraEnabled(cacheable=true)
     public static List<Ticket__c> getTickets(String status, String priority) {
+        // The :status and :priority binds below resolve to these method parameters, so filter
+        // values are bound, never concatenated into the query string.
         List<String> conditions = new List<String>();
-        Map<String, Object> binds = new Map<String, Object>();
         if (!String.isBlank(status)) {
             conditions.add('Status__c = :status');
-            binds.put('status', status);
         }
         if (!String.isBlank(priority)) {
             conditions.add('Priority__c = :priority');
-            binds.put('priority', priority);
         }
 
         String soql =
@@ -42,7 +41,7 @@ public with sharing class TicketController {
             ' WITH USER_MODE ORDER BY Due_Date__c ASC NULLS LAST, Name ASC LIMIT ' + MAX_TICKETS;
 
         try {
-            return (List<Ticket__c>) Database.queryWithBinds(soql, binds, AccessLevel.USER_MODE);
+            return (List<Ticket__c>) Database.query(soql);
         } catch (QueryException queryError) {
             AuraHandledException friendlyError = new AuraHandledException(LOAD_ERROR_MESSAGE);
             friendlyError.setMessage(LOAD_ERROR_MESSAGE);
